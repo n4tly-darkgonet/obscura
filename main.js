@@ -4,6 +4,7 @@
 //   - Lua runs through our own Rust-compiled-to-WebAssembly interpreter
 //   - Python runs through Pyodide (a full CPython compiled to WebAssembly)
 // Both run 100% inside your browser tab - nothing is sent to a server.
+// CodeMirror provides the syntax-highlighted editor itself.
 
 const STARTERS = {
   lua: `-- Welcome to Obscura! This runs in a real Lua interpreter,
@@ -41,12 +42,28 @@ const state = {
   pyReady: false,
 };
 
-const editor = document.getElementById("editor");
+const textareaEl = document.getElementById("editor");
 const consoleEl = document.getElementById("console");
 const runBtn = document.getElementById("run-btn");
 const clearBtn = document.getElementById("clear-btn");
 const statusEl = document.getElementById("status");
 const tabs = document.querySelectorAll(".tab");
+
+// Turn the plain textarea into a real, syntax-highlighted code editor.
+// "obscura" is a custom theme we define ourselves in styles.css to
+// match the app's exact dark color palette.
+const cm = CodeMirror.fromTextArea(textareaEl, {
+  mode: "lua",
+  theme: "obscura",
+  lineNumbers: true,
+  indentUnit: 2,
+  tabSize: 2,
+  extraKeys: {
+    "Ctrl-Enter": () => handleRun(),
+    "Cmd-Enter": () => handleRun(),
+  },
+});
+cm.setValue(state.code.lua);
 
 function appendLine(text, kind = "normal") {
   const line = document.createElement("div");
@@ -67,9 +84,10 @@ function updateRunButton() {
 }
 
 function switchTab(lang) {
-  state.code[state.currentLang] = editor.value;
+  state.code[state.currentLang] = cm.getValue();
   state.currentLang = lang;
-  editor.value = state.code[lang];
+  cm.setValue(state.code[lang]);
+  cm.setOption("mode", lang);
 
   tabs.forEach((t) => {
     const isActive = t.dataset.lang === lang;
@@ -153,8 +171,9 @@ function runPython(code) {
 
 // --- Run button ---
 function handleRun() {
+  if (runBtn.disabled) return;
   consoleEl.innerHTML = "";
-  const code = editor.value;
+  const code = cm.getValue();
   appendLine(`Running ${state.currentLang}...`);
 
   try {
@@ -173,17 +192,9 @@ function handleRun() {
 
 runBtn.addEventListener("click", handleRun);
 
-editor.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-    e.preventDefault();
-    if (!runBtn.disabled) handleRun();
-  }
-});
-
 // Kick off loading both engines as soon as the page loads. Lua is a
 // tiny WASM file and should be ready almost instantly; Python (Pyodide)
 // downloads a much larger runtime and typically takes a few seconds.
-editor.value = state.code.lua;
 updateRunButton();
 setupLua();
 setupPython();

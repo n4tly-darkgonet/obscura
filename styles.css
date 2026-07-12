@@ -241,3 +241,78 @@ body {
   color: var(--text-soft);
   border-top: 1px solid var(--border);
 }
+/* CodeMirror - our custom "obscura" theme, matching the app's own
+   color tokens exactly rather than using a generic pre-made theme. */
+.CodeMirror {
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cm-s-obscura.CodeMirror {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.cm-s-obscura .CodeMirror-gutters {
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+}
+
+.cm-s-obscura .CodeMirror-linenumber {
+  color: var(--text-soft);
+}
+
+.cm-s-obscura .CodeMirror-cursor {
+  border-left: 1px solid var(--text);
+}
+
+.cm-s-obscura .CodeMirror-selected {
+  background: var(--surface-2) !important;
+}
+
+.cm-s-obscura .CodeMirror-activeline-background {
+  background: var(--surface-2);
+}
+
+.cm-s-obscura .cm-keyword {
+  color: var(--lua);
+  font-weight: 600;
+}
+
+.cm-s-obscura .cm-string,
+.cm-s-obscura .cm-string-2 {
+  color: var(--python);
+}
+
+.cm-s-obscura .cm-comment {
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.cm-s-obscura .cm-number {
+  color: var(--success);
+}
+
+.cm-s-obscura .cm-def {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cm-s-obscura .cm-variable,
+.cm-s-obscura .cm-variable-2 {
+  color: var(--text);
+}
+
+.cm-s-obscura .cm-operator {
+  color: var(--text-soft);
+}
+
+.cm-s-obscura .cm-builtin {
+  color: var(--lua);
+}
+
+.cm-s-obscura .cm-atom {
+  color: var(--success);
+}
