@@ -1,0 +1,8 @@
+# Rust build artifacts (NOT the wasm-pack output - that gets committed,
+# see README for why)
+rust/target/
+
+# Editor/OS junk
+.DS_Store
+.vscode/
+*.log

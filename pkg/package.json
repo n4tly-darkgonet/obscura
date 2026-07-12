@@ -1,0 +1,15 @@
+{
+  "name": "obscura_lua",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "obscura_lua_bg.wasm",
+    "obscura_lua.js",
+    "obscura_lua.d.ts"
+  ],
+  "main": "obscura_lua.js",
+  "types": "obscura_lua.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

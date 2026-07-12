@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obscura - run Lua & Python in your browser</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta name="description" content="Write and run Lua or Python scripts directly in your browser. Nothing installed, nothing uploaded - it all runs on your machine." />
+    <meta property="og:title" content="Obscura" />
+    <meta property="og:description" content="Run Lua & Python scripts right in your browser." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" class="brand-mark" />
+        Obscura
+      </div>
+      <div class="topbar-status" id="status">Loading...</div>
+    </header>
+
+    <main class="workspace">
+      <div class="tabs" role="tablist">
+        <button class="tab tab-lua active" data-lang="lua" role="tab" aria-selected="true">
+          Lua
+        </button>
+        <button class="tab tab-python" data-lang="python" role="tab" aria-selected="false">
+          Python
+        </button>
+      </div>
+
+      <div class="panes">
+        <section class="pane editor-pane">
+          <div class="pane-header">
+            <span>Editor</span>
+            <button class="run-btn" id="run-btn" disabled>▶ Run <kbd>Ctrl+Enter</kbd></button>
+          </div>
+          <textarea id="editor" class="editor" spellcheck="false"></textarea>
+        </section>
+
+        <section class="pane console-pane">
+          <div class="pane-header">
+            <span>Console</span>
+            <button class="clear-btn" id="clear-btn">Clear</button>
+          </div>
+          <pre id="console" class="console"></pre>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Runs entirely in your browser - Lua via a Rust interpreter compiled to WebAssembly, Python via Pyodide. Nothing is uploaded anywhere.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.3/full/pyodide.js"></script>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+[package]
+name = "obscura_lua"
+version = "0.1.0"
+edition = "2021"
+
+# This tells Rust to build a "cdylib" - a dynamic library shape that can
+# be compiled to WebAssembly and loaded by a browser, instead of a normal
+# .exe. This is what makes Rust code runnable inside a web page.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# The actual Lua interpreter, written entirely in Rust (no C code, which
+# is what makes it able to compile cleanly to WebAssembly without extra
+# toolchains like Emscripten).
+silt-lua = "0.1.1"
+wasm-bindgen = "0.2.87"
+
+# Turns Rust panics (crashes) into readable messages in the browser
+# console instead of a silent, confusing failure - important since this
+# interpreter is still young/experimental software.
+console_error_panic_hook = "0.1.7"

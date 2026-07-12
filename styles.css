@@ -1,0 +1,243 @@
+/* Design tokens
+   This app is dark-only by design (a code tool, meant to feel like an
+   editor/IDE). IBM Plex Mono carries all code/output text; IBM Plex
+   Sans handles UI chrome. Two accent colors distinguish the languages:
+   a cool moonlit blue for Lua, a warm gold for Python. */
+:root {
+  --bg: #0b0d10;
+  --surface: #14171b;
+  --surface-2: #1c2126;
+  --border: #262b31;
+  --text: #e6e8eb;
+  --text-soft: #9aa0a6;
+  --lua: #7c9eff;
+  --lua-soft: #1c2440;
+  --python: #ffd166;
+  --python-soft: #3a2f14;
+  --success: #4ade80;
+  --error: #f87171;
+  --error-soft: #2c1618;
+
+  --font-ui: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+}
+
+.topbar-status {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 0;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  padding: 8px 20px;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.tab-lua.active {
+  color: var(--lua);
+  background: var(--lua-soft);
+}
+
+.tab-python.active {
+  color: var(--python);
+  background: var(--python-soft);
+}
+
+.tab:not(.active):hover {
+  color: var(--text);
+}
+
+/* Panes */
+.panes {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-bottom: 20px;
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .panes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.run-btn {
+  border: none;
+  background: var(--lua);
+  color: #0b0d10;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.run-btn.run-btn-python {
+  background: var(--python);
+}
+
+.run-btn:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.run-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.run-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.run-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.clear-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-soft);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.clear-btn:hover {
+  color: var(--text);
+  border-color: var(--text-soft);
+}
+
+.editor {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 16px;
+  tab-size: 2;
+}
+
+.console {
+  flex: 1;
+  margin: 0;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console-line {
+  color: var(--text);
+}
+
+.console-line-error {
+  color: var(--error);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border);
+}
